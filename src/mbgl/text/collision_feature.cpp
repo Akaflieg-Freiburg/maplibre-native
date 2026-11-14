@@ -165,6 +165,7 @@ void CollisionFeature::bboxifyLabel(const GeometryCoordinates& line,
                                                : (boxDistanceToAnchor - firstBoxOffset) * 0.8f;
 
         boxes.emplace_back(boxAnchor, -boxSize / 2, -boxSize / 2, boxSize / 2, boxSize / 2, paddedAnchorDistance);
+        boxes.back().lineNormal = util::perp(convertPoint<float>(p1) - convertPoint<float>(p0)) / segmentLength;
     }
 }
 

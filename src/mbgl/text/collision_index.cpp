@@ -232,6 +232,12 @@ std::pair<bool, bool> CollisionIndex::placeLineFeature(
     // equivalent to pixel_to_tile_units
     const auto pixelsToTileUnits = 1 / (textPixelRatio * scale);
 
+    // The y component of text-offset moves the glyphs away from the line, see
+    // placeGlyphAlongLine(). Move the collision circles by the same amount, converted
+    // from pixels to tile units at the current zoom. Without this, the circles stay on
+    // the line, and labels on opposite sides of one line suppress each other.
+    const float circleOffset = symbol.lineOffset[1] * fontScale * pixelsToTileUnits;
+
     float firstTileDistance = 0.f;
     float lastTileDistance = 0.f;
     if (firstAndLastGlyph) {
@@ -261,7 +267,7 @@ std::pair<bool, bool> CollisionIndex::placeLineFeature(
             continue;
         }
 
-        const auto projectedPoint = projectPoint(posMatrix, circle.anchor);
+        const auto projectedPoint = projectPoint(posMatrix, circle.anchor + circle.lineNormal * circleOffset);
         const float tileUnitRadius = (circle.x2 - circle.x1) / 2;
         const float radius = tileUnitRadius * tileToViewport;
 

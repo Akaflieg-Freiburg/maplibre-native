@@ -76,6 +76,12 @@ public:
     float y2;
 
     float signedDistanceFromAnchor;
+
+    // Line labels only: unit normal of the line segment that the circle sits on, in tile
+    // coordinates, with the sign that placeGlyphAlongLine() uses for the y component of
+    // text-offset. CollisionIndex::placeLineFeature() moves the circle along it, so that
+    // the circle follows the offset text instead of staying on the line.
+    Point<float> lineNormal{0.0f, 0.0f};
 };
 
 class CollisionFeature {
